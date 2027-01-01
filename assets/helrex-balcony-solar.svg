@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="title description">
+  <title id="title">HelRex Balcony Solar Panels</title>
+  <desc id="description">HelRex wordmark with an arched solar panel and rising sun.</desc>
+  <defs>
+    <linearGradient id="orange" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#ffb400"/>
+      <stop offset="1" stop-color="#ff6500"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#0751a5"/>
+      <stop offset="1" stop-color="#06285f"/>
+    </linearGradient>
+    <clipPath id="panel">
+      <path d="M151 220 Q600 20 1049 220 Q600 110 151 220Z"/>
+    </clipPath>
+  </defs>
+  <g fill="url(#orange)">
+    <path d="M1000 29 1011 97 1052 39 1042 111 1100 69 1067 133 1139 115 1082 158 1158 169 1086 185 1148 222 1074 212 1111 275 1056 235 1064 302 1026 247 1007 310 997 245 953 293 968 231 903 267 948 215 881 215 946 186 880 154 949 157 904 101 964 132 951 63 990 119Z"/>
+    <circle cx="1000" cy="176" r="87"/>
+  </g>
+  <path d="M88 226 Q600 -4 1112 226 Q600 101 88 226Z" fill="url(#blue)" stroke="#fff" stroke-width="8"/>
+  <g clip-path="url(#panel)" fill="none" stroke="#f4f8fc" stroke-width="6">
+    <path d="M222 0 373 250M390 0 492 225M558 0 610 211M726 0 728 211M894 0 846 222M1062 0 965 250"/>
+    <path d="M100 121 1100 121M92 163 1108 163M84 201 1116 201"/>
+  </g>
+  <path d="M87 228 Q600 101 1114 228 Q600 136 87 228Z" fill="url(#orange)"/>
+  <text x="34" y="352" fill="url(#blue)" font-family="Arial, Helvetica, sans-serif" font-size="273" font-style="italic" font-weight="900" letter-spacing="-17">Hel</text>
+  <text x="463" y="352" fill="url(#orange)" font-family="Arial, Helvetica, sans-serif" font-size="273" font-style="italic" font-weight="900" letter-spacing="-17">Rex</text>
+  <path d="M16 398h190M994 398h190" stroke="#063778" stroke-width="5"/>
+  <text x="222" y="411" fill="#063778" font-family="Arial, Helvetica, sans-serif" font-size="50" font-style="italic" font-weight="700" letter-spacing="3">Balcony Solar Panels</text>
+</svg>

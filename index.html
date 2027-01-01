@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f5">
+  <meta name="description" content="Explore balcony solar with HelRex. Estimate potential energy production and learn what to check before installation." data-i18n-content="metaDescription">
+  <title data-i18n="pageTitle">HelRex Balcony Solar | Make your balcony work</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17263b;
+      --muted: #536176;
+      --green: #0a3b7a;
+      --green-dark: #062858;
+      --lime: #ffad37;
+      --paper: #f8f9fb;
+      --white: #fff;
+      --line: #dfe4eb;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; padding-bottom: 76px; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+
+    .top-note { background: var(--green-dark); color: #eef4e9; text-align: center; padding: 10px 20px; font-size: 12px; }
+    .top-note span { color: var(--lime); }
+    header { position: sticky; z-index: 5; top: 0; background: var(--paper); border-bottom: 1px solid var(--line); }
+    .nav { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; flex: 0 0 auto; }
+    .brand img { display: block; width: 205px; height: auto; }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .language-picker { position: relative; }
+    .language-picker select { min-height: 42px; max-width: 130px; padding: 0 28px 0 10px; border: 1px solid var(--line); border-radius: 4px; background: transparent; color: var(--ink); font-size: 13px; font-weight: 600; cursor: pointer; }
+    .language-picker select:focus-visible { outline: 3px solid #ffad37; outline-offset: 2px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .nav-links { display: flex; align-items: center; gap: 32px; font-size: 13px; font-weight: 550; color: #46534a; }
+    .nav-links a:hover { color: var(--green); }
+    .nav-cta, .button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 0 20px; border: 0; border-radius: 6px; background: var(--green); color: white; font-size: 14px; font-weight: 650; transition: background .2s; cursor: pointer; }
+    .nav-cta:hover, .button:hover { background: var(--green-dark); }
+    .button-light { background: var(--lime); color: var(--ink); }
+    .button-light:hover { background: #ffc96e; }
+    .menu-toggle { display: none; background: none; border: 0; color: var(--ink); font-size: 23px; cursor: pointer; }
+
+    .breadcrumbs { display: flex; align-items: center; gap: 9px; padding-top: 24px; color: var(--muted); font-size: 13px; }
+    .breadcrumbs a { text-decoration: underline; text-underline-offset: 3px; }
+    .hero { padding: 36px 0 64px; }
+    .hero-grid { display: grid; grid-template-columns: .95fr 1.05fr; align-items: center; gap: 56px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--green); text-transform: uppercase; letter-spacing: .08em; font-size: 12px; font-weight: 750; }
+    .eyebrow::before { content: ""; width: 18px; height: 3px; background: var(--lime); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 570px; margin: 18px 0; font-size: clamp(48px, 5.7vw, 72px); line-height: 1.02; font-weight: 800; letter-spacing: -.045em; }
+    h1 em { color: var(--green); font-style: normal; }
+    .hero-copy { max-width: 470px; margin-bottom: 24px; color: var(--muted); font-size: 17px; line-height: 1.6; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+    .text-link { font-size: 14px; font-weight: 650; border-bottom: 1px solid #8490a0; padding-bottom: 4px; }
+    .hero-footnote { margin: 18px 0 0; color: var(--muted); font-size: 13px; }
+    .hero-panel { align-self: center; padding: 30px; border: 1px solid var(--line); background: #fff; }
+    .calculator-heading { margin-bottom: 24px; text-align: left; }
+    .calculator-heading h2 { margin: 12px 0 8px; font-size: 29px; }
+    .calculator-heading p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+
+    .ticker { padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .ticker-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; color: #758078; }
+    .ticker-label { max-width: 145px; font-size: 10px; line-height: 1.5; letter-spacing: .08em; text-transform: uppercase; }
+    .ticker-item { display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 650; color: #334154; }
+    .ticker-item b { font-size: 19px; color: var(--green); }
+
+    section.content-section { padding: 100px 0; }
+    .section-heading { max-width: 620px; margin: 0 auto 48px; text-align: center; }
+    h2 { margin: 13px 0; font-size: clamp(34px, 3.6vw, 48px); line-height: 1.12; font-weight: 780; letter-spacing: -.035em; }
+    .section-heading p { max-width: 530px; margin: 0 auto; color: var(--muted); font-size: 16px; line-height: 1.6; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .step-card { min-height: 220px; padding: 25px; border: 1px solid var(--line); border-top: 3px solid var(--green); border-radius: 4px; background: #fff; }
+    .step-no { color: #bd5b00; font-size: 13px; font-weight: 800; }
+    .step-card h3 { margin: 22px 0 10px; font-size: 19px; letter-spacing: -.02em; }
+    .step-card p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
+
+    .calculator { display: block; }
+    .controls { display: grid; gap: 17px; }
+    .control label { display: flex; justify-content: space-between; gap: 20px; margin-bottom: 12px; color: var(--ink); font-size: 14px; }
+    .control output { color: var(--green); font-weight: 700; }
+    input[type="range"] { width: 100%; accent-color: var(--green); cursor: pointer; }
+    .range-ends { display: flex; justify-content: space-between; margin-top: 3px; color: var(--muted); font-size: 12px; }
+    .estimate { display: flex; flex-direction: column; justify-content: center; margin-top: 24px; padding: 22px; border: 1px solid var(--line); background: #f4f6f8; color: var(--ink); }
+    .estimate-label { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; font-weight: 750; }
+    .estimate-number { margin: 13px 0 3px; font-size: 48px; line-height: 1; letter-spacing: -.04em; font-weight: 800; }
+    .estimate-unit { color: #465644; font-size: 14px; }
+    .estimate-divider { height: 1px; margin: 20px 0 14px; background: rgb(23 36 29 / 18%); }
+    .estimate-savings { font-size: 13px; font-weight: 700; }
+    .estimate-savings span { font-weight: 500; }
+    .estimate-disclaimer { margin: 17px 0 0; color: #46536a; font-size: 12px; line-height: 1.5; }
+    .sticky-estimate { position: fixed; z-index: 6; right: 0; bottom: 0; left: 0; display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 72px; padding: 12px max(24px, calc((100vw - 1160px) / 2)); border-top: 1px solid var(--line); background: #fff; }
+    .sticky-label { color: var(--muted); font-size: 13px; }
+    .sticky-value { margin-left: auto; font-size: 16px; font-weight: 750; }
+    .sticky-estimate .button { min-height: 44px; }
+
+    .basis-section { background: #eef2f6; }
+    .basis-layout { display: grid; grid-template-columns: 1.2fr repeat(3, 1fr); gap: 16px; align-items: stretch; }
+    .basis-intro { padding-right: 20px; }
+    .basis-intro h2 { font-size: 32px; }
+    .basis-intro p { color: var(--muted); font-size: 15px; line-height: 1.6; }
+    .basis-card { padding: 22px; border-top: 3px solid var(--green); background: #fff; }
+    .basis-card strong { display: block; margin: 28px 0 8px; font-size: 30px; letter-spacing: -.03em; }
+    .basis-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+
+    .faq-section { background: #eef2f6; }
+    .faq-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 80px; }
+    .faq-intro p { max-width: 340px; color: var(--muted); font-size: 16px; line-height: 1.6; }
+    .faq-list { border-top: 1px solid #cbd4df; }
+    details { border-bottom: 1px solid #cbd4df; }
+    summary { position: relative; padding: 21px 36px 21px 0; list-style: none; cursor: pointer; font-size: 16px; font-weight: 650; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; position: absolute; right: 4px; top: 17px; color: var(--green); font-size: 22px; font-weight: 400; }
+    details[open] summary::after { content: "−"; }
+    details p { max-width: 550px; margin: -4px 30px 20px 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
+
+    .closing { padding: 72px 0; background: #fff0dc; text-align: center; border-top: 1px solid #f1d0a6; }
+    .closing h2 { max-width: 570px; margin: 0 auto 15px; }
+    .closing p { color: #46536a; font-size: 16px; }
+    .closing .button { background: var(--green-dark); }
+    footer { padding: 30px 0; background: var(--green-dark); color: #dce6db; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    footer .brand { padding: 4px 6px; border-radius: 6px; background: #fff; }
+    .footer-meta { color: #a7b9aa; font-size: 10px; }
+    .footer-links { display: flex; gap: 20px; color: #c3d0c4; font-size: 11px; }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; position: absolute; top: 82px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 10px 24px 18px; background: var(--paper); border-bottom: 1px solid var(--line); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 13px 0; }
+      .menu-toggle { display: block; }
+      .nav-cta { display: none; }
+    }
+
+    @media (max-width: 800px) {
+      .nav { gap: 16px; }
+      .nav-links { gap: 16px; }
+      .nav-cta { display: none; }
+      .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 35px; }
+      .hero { padding-top: 40px; }
+      .hero-panel { padding: 26px; }
+      .calculator-heading h2 { font-size: 25px; }
+      .steps { gap: 11px; }
+      .step-card { padding: 21px; }
+      .basis-layout { grid-template-columns: repeat(2, 1fr); }
+      .basis-intro { padding-right: 0; }
+      .faq-layout { gap: 35px; }
+      .ticker-label { display: none; }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: min(100% - 36px, 480px); }
+      .nav { min-height: 66px; gap: 8px; }
+      .menu-toggle { display: block; }
+      .nav-cta { display: none; }
+      .brand img { width: 132px; }
+      .nav-actions { gap: 8px; }
+      .language-picker select { max-width: 96px; padding-right: 20px; padding-left: 7px; font-size: 12px; }
+      .nav-links { display: none; position: absolute; top: 65px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 10px 22px 18px; background: var(--paper); border-bottom: 1px solid var(--line); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 13px 0; }
+      .top-note { font-size: 10px; }
+      .hero { padding: 39px 0 56px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+      h1 { font-size: 57px; }
+      html[lang="bg"] h1 { font-size: 44px; }
+      .hero-copy { font-size: 16px; }
+      .hero-panel { padding: 22px; }
+      .calculator-heading h2 { font-size: 25px; }
+      .basis-layout { grid-template-columns: 1fr; }
+      .ticker-row { flex-wrap: wrap; justify-content: center; gap: 17px 24px; }
+      .ticker-item { font-size: 12px; }
+      .ticker-item b { font-size: 16px; }
+      section.content-section { padding: 70px 0; }
+      .section-heading { margin-bottom: 33px; }
+      .steps { grid-template-columns: 1fr; }
+      .step-card { min-height: 0; }
+      .step-card h3 { margin-top: 20px; }
+      .sticky-estimate { gap: 10px; min-height: 64px; padding: 9px 12px; }
+      .sticky-label { display: none; }
+      .sticky-value { margin-left: 0; font-size: 14px; }
+      .sticky-estimate .button { min-height: 42px; padding: 0 12px; font-size: 12px; }
+      .faq-layout { grid-template-columns: 1fr; }
+      .faq-layout { gap: 23px; }
+      .faq-intro p { max-width: 400px; }
+      .footer-row { flex-wrap: wrap; }
+      .footer-meta { order: 3; flex-basis: 100%; }
+      .footer-links { gap: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-note"><span data-i18n="topNote">Balcony solar from HelRex.</span> <span data-i18n="topNoteAccent">Start with a clear estimate.</span></div>
+  <header>
+    <nav class="nav wrap" aria-label="Main navigation" data-i18n-aria="mainNav">
+      <a class="brand" href="#" aria-label="HelRex Balcony Solar home" data-i18n-aria="logoAlt">
+        <img src="assets/helrex-balcony-solar.svg" alt="HelRex Balcony Solar Panels" data-i18n-alt="logoAlt">
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="#how-it-works" data-i18n="navHow">How it works</a>
+        <a href="#estimate" data-i18n="navEstimate">Your estimate</a>
+        <a href="#faq" data-i18n="navFaq">FAQs</a>
+      </div>
+      <div class="nav-actions">
+        <label class="language-picker">
+          <span class="sr-only" data-i18n="languageLabel">Language</span>
+          <select id="language" aria-label="Language" data-i18n-aria="languageLabel">
+            <option value="nl">Nederlands</option>
+            <option value="en" selected>English</option>
+            <option value="de">Deutsch</option>
+            <option value="bg">Български</option>
+            <option value="hu">Magyar</option>
+          </select>
+        </label>
+        <a class="nav-cta" href="#estimate" data-i18n="navCta">Get an estimate <span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links" data-i18n-aria="menuOpen">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <nav class="breadcrumbs wrap" aria-label="Breadcrumb" data-i18n-aria="breadcrumbAria">
+      <a href="#" data-i18n="breadcrumbHome">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page" data-i18n="breadcrumbCurrent">Balcony solar</span>
+    </nav>
+    <section class="hero">
+      <div class="hero-grid wrap">
+        <div>
+          <span class="eyebrow" data-i18n="heroEyebrow">HelRex balcony solar</span>
+          <h1 data-i18n="heroTitle">Make your<br>balcony <em>work.</em></h1>
+          <p class="hero-copy" data-i18n="heroCopy">Could your balcony make useful electricity? Start with a simple estimate, then check whether your building and local rules allow a system.</p>
+          <div class="hero-actions">
+            <a class="button" href="#estimate" data-i18n="heroCta">Calculate my estimate <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="#how-it-works" data-i18n="heroSecondary">See how it works</a>
+          </div>
+          <p class="hero-footnote" data-i18n="heroNote">No sign-up. Just a starting estimate.</p>
+        </div>
+        <aside class="hero-panel calculator-panel" id="estimate" aria-label="Solar output estimator" data-i18n-aria="calcAria">
+          <div class="calculator-heading">
+            <span class="eyebrow" data-i18n="calcEyebrow">Quick calculator</span>
+            <h2 data-i18n="calcTitle">Estimate your solar output</h2>
+            <p data-i18n="calcCopy">Set panel count, direct-sun hours, and your electricity rate. This is a rough estimate, not a quote.</p>
+          </div>
+          <div class="calculator">
+            <div class="controls">
+              <div class="control">
+                <label for="panels"><span data-i18n="panelsLabel">Panels</span> <output id="panels-out" for="panels">2 panels</output></label>
+                <input id="panels" type="range" min="1" max="4" value="2">
+                <div class="range-ends"><span data-i18n="panelsMin">1 panel</span><span data-i18n="panelsMax">4 panels</span></div>
+              </div>
+              <div class="control">
+                <label for="sun-hours"><span data-i18n="sunLabel">Peak sun per day</span> <output id="sun-out" for="sun-hours">4 hours</output></label>
+                <input id="sun-hours" type="range" min="2" max="8" value="4">
+                <div class="range-ends"><span data-i18n="sunMin">2 hours</span><span data-i18n="sunMax">8 hours</span></div>
+              </div>
+              <div class="control">
+                <label for="rate"><span data-i18n="rateLabel">Electricity price</span> <output id="rate-out" for="rate">$0.25 /kWh</output></label>
+                <input id="rate" type="range" min="10" max="60" value="25">
+                <div class="range-ends"><span id="rate-min"></span><span id="rate-max"></span></div>
+              </div>
+            </div>
+            <div class="estimate" aria-live="polite">
+              <span class="estimate-label" data-i18n="estimateLabel">Estimated yearly production</span>
+              <div class="estimate-number"><span id="kwh">1,051</span></div>
+              <span class="estimate-unit" data-i18n="estimateUnit">kWh per year</span>
+              <div class="estimate-divider"></div>
+              <div class="estimate-savings"><span data-i18n="savingsLead">About</span> <span id="savings">$263</span> <span data-i18n="savingsSuffix">in potential yearly energy value</span></div>
+              <p class="estimate-disclaimer" data-i18n="estimateDisclaimer">Illustrative only: based on 450 W panels and an 80% system factor. Actual output and savings vary with location, shade, orientation, equipment, utility rates, and local rules. Not a quote or guarantee.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="ticker" aria-label="Product highlights" data-i18n-aria="tickerAria">
+      <div class="ticker-row wrap">
+        <span class="ticker-label" data-i18n="tickerLabel">Before you choose a system</span>
+        <span class="ticker-item"><b>01</b> <span data-i18n="tickerSun">Check sunlight</span></span>
+        <span class="ticker-item"><b>02</b> <span data-i18n="tickerSpace">Measure your space</span></span>
+        <span class="ticker-item"><b>03</b> <span data-i18n="tickerRules">Confirm local rules</span></span>
+      </div>
+    </div>
+
+    <section class="content-section" id="how-it-works">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow" data-i18n="checksEyebrow">Before you install</span>
+          <h2 data-i18n="checksTitle">Three things to check first</h2>
+          <p data-i18n="checksCopy">A quick check now can save time later. Every building and balcony is different.</p>
+        </div>
+        <div class="steps">
+          <article class="step-card"><span class="step-no">01</span><h3 data-i18n="checkSunTitle">Sunlight</h3><p data-i18n="checkSunCopy">Count direct-sun hours. Shade from nearby buildings, trees, or overhangs can reduce output.</p></article>
+          <article class="step-card"><span class="step-no">02</span><h3 data-i18n="checkSpaceTitle">Space and mounting</h3><p data-i18n="checkSpaceCopy">Measure the usable area. Ask before attaching panels to a railing, wall, or shared structure.</p></article>
+          <article class="step-card"><span class="step-no">03</span><h3 data-i18n="checkRulesTitle">Building and local rules</h3><p data-i18n="checkRulesCopy">Check with your building manager, utility, and local authority before choosing equipment.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section basis-section">
+      <div class="basis-layout wrap">
+        <div class="basis-intro">
+          <span class="eyebrow" data-i18n="basisEyebrow">How the estimate works</span>
+          <h2 data-i18n="basisTitle">Clear numbers.<br>Clear limits.</h2>
+          <p data-i18n="basisCopy">This calculator uses simple assumptions. Your actual results will depend on the site and system.</p>
+        </div>
+        <article class="basis-card">
+          <span class="basis-label" data-i18n="basisPanelLabel">Panel rating</span>
+          <strong>450 W</strong>
+          <p data-i18n="basisPanelCopy">Assumed output for each panel.</p>
+        </article>
+        <article class="basis-card">
+          <span class="basis-label" data-i18n="basisFactorLabel">System factor</span>
+          <strong>80%</strong>
+          <p data-i18n="basisFactorCopy">Allowance for conversion and other losses.</p>
+        </article>
+        <article class="basis-card">
+          <span class="basis-label" data-i18n="basisConditionsLabel">Conditions</span>
+          <strong data-i18n="basisConditionsValue">Varies</strong>
+          <p data-i18n="basisConditionsCopy">Shade, direction, weather, and local rules matter.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="content-section faq-section" id="faq">
+      <div class="faq-layout wrap">
+        <div class="faq-intro">
+          <span class="eyebrow" data-i18n="faqEyebrow">Common questions</span>
+          <h2 data-i18n="faqTitle">Good to know</h2>
+          <p data-i18n="faqCopy">Balcony solar depends on your building, your location, and the setup you choose.</p>
+        </div>
+        <div class="faq-list">
+          <details><summary data-i18n="faqQ1">Can I use solar panels on an apartment balcony?</summary><p data-i18n="faqA1">It depends on your building, lease, local regulations, and the equipment. Check with your landlord or building manager and a qualified local installer before buying or mounting a system.</p></details>
+          <details><summary data-i18n="faqQ2">How much energy could a balcony system make?</summary><p data-i18n="faqA2">Output depends on panel capacity, direct sunlight, shade, orientation, weather, and system losses. Use the calculator above as a starting point, not a performance guarantee.</p></details>
+          <details><summary data-i18n="faqQ3">Do I need permission to install panels?</summary><p data-i18n="faqA3">Often you will need to check building rules, lease terms, electrical requirements, and local codes. Requirements vary by location, so confirm them before installing anything.</p></details>
+          <details><summary data-i18n="faqQ4">Will every balcony work?</summary><p data-i18n="faqA4">Not necessarily. Available sunlight, usable space, railing or mounting conditions, and safe electrical connection all matter. A qualified local professional can assess your situation.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="wrap">
+        <h2 data-i18n="closingTitle">Got a sunny balcony?</h2>
+        <p data-i18n="closingCopy">Run a quick estimate and see what to check before you install.</p>
+        <a class="button" href="#estimate" data-i18n="closingCta">Calculate my estimate <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <div class="sticky-estimate" aria-label="Current solar estimate" data-i18n-aria="stickyAria">
+    <span class="sticky-label" data-i18n="stickyLabel">Estimated yearly production</span>
+    <strong class="sticky-value"><span id="sticky-kwh">1,051</span> <span data-i18n="estimateUnit">kWh per year</span></strong>
+    <a class="button" href="#estimate" data-i18n="stickyCta">Adjust estimate <span aria-hidden="true">→</span></a>
+  </div>
+
+  <footer>
+    <div class="footer-row wrap">
+      <a class="brand" href="#" aria-label="HelRex Balcony Solar home" data-i18n-aria="logoAlt">
+        <img src="assets/helrex-balcony-solar.svg" alt="HelRex Balcony Solar Panels" data-i18n-alt="logoAlt">
+      </a>
+      <span class="footer-meta">© <span id="year"></span> HelRex <span data-i18n="footerName">Balcony Solar Panels</span></span>
+      <div class="footer-links"><a href="#how-it-works" data-i18n="footerApproach">Our approach</a><a href="#faq" data-i18n="navFaq">FAQs</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const translations = {
+      en: {
+        pageTitle: "HelRex Balcony Solar | Make your balcony work",
+        metaDescription: "Explore balcony solar with HelRex. Estimate potential energy production and learn what to check before installation.",
+        topNote: "Balcony solar from HelRex.",
+        topNoteAccent: "Start with a clear estimate.",
+        mainNav: "Main navigation",
+        breadcrumbAria: "Breadcrumb",
+        breadcrumbHome: "Home",
+        breadcrumbCurrent: "Balcony solar",
+        languageLabel: "Language",
+        logoAlt: "HelRex Balcony Solar Panels",
+        navHow: "How it works",
+        navEstimate: "Your estimate",
+        navFaq: "FAQs",
+        navCta: "Get an estimate <span aria-hidden=\"true\">↗</span>",
+        menuOpen: "Open navigation menu",
+        menuClose: "Close navigation menu",
+        heroEyebrow: "HelRex balcony solar",
+        heroTitle: "Make your<br>balcony <em>work.</em>",
+        heroCopy: "Could your balcony make useful electricity? Start with a simple estimate, then check whether your building and local rules allow a system.",
+        heroCta: "Calculate my estimate <span aria-hidden=\"true\">→</span>",
+        heroSecondary: "See how it works",
+        heroNote: "No sign-up. Just a starting estimate.",
+        tickerAria: "Things to check before choosing a system",
+        tickerLabel: "Before you choose a system",
+        tickerSun: "Check sunlight",
+        tickerSpace: "Measure your space",
+        tickerRules: "Confirm local rules",
+        checksEyebrow: "Before you install",
+        checksTitle: "Three things to check first",
+        checksCopy: "A quick check now can save time later. Every building and balcony is different.",
+        checkSunTitle: "Sunlight",
+        checkSunCopy: "Count direct-sun hours. Shade from nearby buildings, trees, or overhangs can reduce output.",
+        checkSpaceTitle: "Space and mounting",
+        checkSpaceCopy: "Measure the usable area. Ask before attaching panels to a railing, wall, or shared structure.",
+        checkRulesTitle: "Building and local rules",
+        checkRulesCopy: "Check with your building manager, utility, and local authority before choosing equipment.",
+        calcEyebrow: "Quick calculator",
+        calcAria: "Solar output estimator",
+        calcTitle: "Estimate your solar output",
+        calcCopy: "Set panel count, direct-sun hours, and your electricity rate. This is a rough estimate, not a quote.",
+        panelsLabel: "Panels",
+        panelOne: "panel",
+        panelMany: "panels",
+        panelsMin: "1 panel",
+        panelsMax: "4 panels",
+        sunLabel: "Peak sun per day",
+        hoursUnit: "hours",
+        sunMin: "2 hours",
+        sunMax: "8 hours",
+        rateLabel: "Electricity price",
+        perKwh: "/kWh",
+        estimateLabel: "Estimated yearly production",
+        estimateUnit: "kWh per year",
+        savingsLead: "About",
+        savingsSuffix: "in potential yearly energy value",
+        estimateDisclaimer: "Illustrative only: based on 450 W panels and an 80% system factor. Actual output and savings vary with location, shade, orientation, equipment, utility rates, and local rules. Not a quote or guarantee.",
+        basisEyebrow: "How the estimate works",
+        basisTitle: "Clear numbers.<br>Clear limits.",
+        basisCopy: "This calculator uses simple assumptions. Your actual results will depend on the site and system.",
+        basisPanelLabel: "Panel rating",
+        basisPanelCopy: "Assumed output for each panel.",
+        basisFactorLabel: "System factor",
+        basisFactorCopy: "Allowance for conversion and other losses.",
+        basisConditionsLabel: "Conditions",
+        basisConditionsValue: "Varies",
+        basisConditionsCopy: "Shade, direction, weather, and local rules matter.",
+        faqEyebrow: "Common questions",
+        faqTitle: "Good to know",
+        faqCopy: "Balcony solar depends on your building, your location, and the setup you choose.",
+        faqQ1: "Can I use solar panels on an apartment balcony?",
+        faqA1: "It depends on your building, lease, local regulations, and the equipment. Check with your landlord or building manager and a qualified local installer before buying or mounting a system.",
+        faqQ2: "How much energy could a balcony system make?",
+        faqA2: "Output depends on panel capacity, direct sunlight, shade, orientation, weather, and system losses. Use the calculator above as a starting point, not a performance guarantee.",
+        faqQ3: "Do I need permission to install panels?",
+        faqA3: "Often you will need to check building rules, lease terms, electrical requirements, and local codes. Requirements vary by location, so confirm them before installing anything.",
+        faqQ4: "Will every balcony work?",
+        faqA4: "Not necessarily. Available sunlight, usable space, railing or mounting conditions, and safe electrical connection all matter. A qualified local professional can assess your situation.",
+        closingTitle: "Got a sunny balcony?",
+        closingCopy: "Run a quick estimate and see what to check before you install.",
+        closingCta: "Calculate my estimate <span aria-hidden=\"true\">→</span>",
+        stickyAria: "Current solar estimate",
+        stickyLabel: "Estimated yearly production",
+        stickyCta: "Adjust estimate <span aria-hidden=\"true\">→</span>",
+        footerName: "Balcony Solar Panels",
+        footerApproach: "Our approach"
+      },
+      nl: {
+        pageTitle: "HelRex Balkon Solar | Haal meer uit uw balkon",
+        metaDescription: "Ontdek balkon-zonnepanelen van HelRex. Bereken de mogelijke opbrengst en lees wat u vóór installatie moet controleren.",
+        topNote: "Balkonzonnepanelen van HelRex.",
+        topNoteAccent: "Begin met een heldere schatting.",
+        mainNav: "Hoofdnavigatie",
+        breadcrumbAria: "Kruimelpad",
+        breadcrumbHome: "Startpagina",
+        breadcrumbCurrent: "Balkonzonnepanelen",
+        languageLabel: "Taal",
+        logoAlt: "HelRex balkonzonnepanelen",
+        navHow: "Zo werkt het",
+        navEstimate: "Uw schatting",
+        navFaq: "Veelgestelde vragen",
+        navCta: "Bereken uw opbrengst <span aria-hidden=\"true\">↗</span>",
+        menuOpen: "Navigatiemenu openen",
+        menuClose: "Navigatiemenu sluiten",
+        heroEyebrow: "Balkonzonnepanelen van HelRex",
+        heroTitle: "Haal meer uit<br>uw <em>balkon.</em>",
+        heroCopy: "Kan uw balkon bruikbare elektriciteit opwekken? Maak eerst een eenvoudige schatting en controleer daarna de regels van uw gebouw en gemeente.",
+        heroCta: "Bereken mijn schatting <span aria-hidden=\"true\">→</span>",
+        heroSecondary: "Zo werkt het",
+        heroNote: "Geen account nodig. Een eerste inschatting.",
+        tickerAria: "Punten om te controleren voordat u een systeem kiest",
+        tickerLabel: "Voordat u een systeem kiest",
+        tickerSun: "Controleer zonlicht",
+        tickerSpace: "Meet de beschikbare ruimte",
+        tickerRules: "Controleer de lokale regels",
+        checksEyebrow: "Voor u installeert",
+        checksTitle: "Controleer eerst drie dingen",
+        checksCopy: "Een korte controle vooraf kan later tijd besparen. Elk gebouw en balkon is anders.",
+        checkSunTitle: "Zonlicht",
+        checkSunCopy: "Tel de uren direct zonlicht. Schaduw van gebouwen, bomen of overstekken verlaagt de opbrengst.",
+        checkSpaceTitle: "Ruimte en montage",
+        checkSpaceCopy: "Meet de bruikbare ruimte. Vraag toestemming voordat u iets aan een reling, muur of gedeelde constructie bevestigt.",
+        checkRulesTitle: "Gebouw- en lokale regels",
+        checkRulesCopy: "Overleg met de beheerder, energieleverancier en gemeente voordat u apparatuur kiest.",
+        calcEyebrow: "Snelle calculator",
+        calcAria: "Schatting van zonne-energieopbrengst",
+        calcTitle: "Schat uw zonne-energieopbrengst",
+        calcCopy: "Stel het aantal panelen, uren direct zonlicht en uw stroomtarief in. Dit is een ruwe schatting, geen offerte.",
+        panelsLabel: "Panelen",
+        panelOne: "paneel",
+        panelMany: "panelen",
+        panelsMin: "1 paneel",
+        panelsMax: "4 panelen",
+        sunLabel: "Uren volle zon per dag",
+        hoursUnit: "uur",
+        sunMin: "2 uur",
+        sunMax: "8 uur",
+        rateLabel: "Stroomprijs",
+        perKwh: "/kWh",
+        estimateLabel: "Geschatte jaaropbrengst",
+        estimateUnit: "kWh per jaar",
+        savingsLead: "Ongeveer",
+        savingsSuffix: "aan mogelijke jaarlijkse energiewaarde",
+        estimateDisclaimer: "Alleen ter indicatie: gebaseerd op panelen van 450 W en een systeemfactor van 80%. De werkelijke opbrengst en besparing verschillen per locatie, schaduw, oriëntatie, apparatuur, energietarief en lokale regels. Geen offerte of garantie.",
+        basisEyebrow: "Zo werkt de schatting",
+        basisTitle: "Heldere cijfers.<br>Duidelijke grenzen.",
+        basisCopy: "Deze calculator gebruikt eenvoudige aannames. Het werkelijke resultaat hangt af van uw locatie en systeem.",
+        basisPanelLabel: "Paneelvermogen",
+        basisPanelCopy: "Aangenomen vermogen per paneel.",
+        basisFactorLabel: "Systeemfactor",
+        basisFactorCopy: "Houdt rekening met omzettingsverlies en andere verliezen.",
+        basisConditionsLabel: "Omstandigheden",
+        basisConditionsValue: "Verschilt",
+        basisConditionsCopy: "Schaduw, richting, weer en lokale regels spelen mee.",
+        faqEyebrow: "Veelgestelde vragen",
+        faqTitle: "Goed om te weten",
+        faqCopy: "Balkonzonnepanelen zijn afhankelijk van uw gebouw, locatie en gekozen systeem.",
+        faqQ1: "Kan ik zonnepanelen op het balkon van mijn appartement gebruiken?",
+        faqA1: "Dat hangt af van uw gebouw, huurcontract, lokale regels en de apparatuur. Overleg met uw verhuurder of gebouwbeheerder en een erkende installateur voordat u een systeem koopt of monteert.",
+        faqQ2: "Hoeveel energie kan een balkonsysteem opwekken?",
+        faqA2: "De opbrengst hangt af van het paneelvermogen, direct zonlicht, schaduw, richting, weer en systeemverliezen. Gebruik de calculator als eerste inschatting, niet als opbrengstgarantie.",
+        faqQ3: "Heb ik toestemming nodig om panelen te installeren?",
+        faqA3: "Controleer de regels van uw gebouw, huurvoorwaarden, elektrische eisen en lokale voorschriften. Die verschillen per locatie; controleer ze voordat u iets installeert.",
+        faqQ4: "Is elk balkon geschikt?",
+        faqA4: "Niet altijd. Zonlicht, beschikbare ruimte, de reling of montageplek en een veilige elektrische aansluiting spelen allemaal mee. Een lokale vakman kan uw situatie beoordelen.",
+        closingTitle: "Veel zon op uw balkon?",
+        closingCopy: "Maak een snelle schatting en ontdek wat u vóór installatie moet controleren.",
+        closingCta: "Bereken mijn schatting <span aria-hidden=\"true\">→</span>",
+        stickyAria: "Huidige schatting van zonne-energie",
+        stickyLabel: "Geschatte jaaropbrengst",
+        stickyCta: "Schatting aanpassen <span aria-hidden=\"true\">→</span>",
+        footerName: "Balkonzonnepanelen",
+        footerApproach: "Onze aanpak"
+      },
+      de: {
+        pageTitle: "HelRex Balkonsolar | Mehr aus dem Balkon machen",
+        metaDescription: "Entdecken Sie Balkonsolaranlagen von HelRex. Schätzen Sie den möglichen Ertrag und erfahren Sie, was vor der Installation zu prüfen ist.",
+        topNote: "Balkonsolar von HelRex.",
+        topNoteAccent: "Starten Sie mit einer klaren Schätzung.",
+        mainNav: "Hauptnavigation",
+        breadcrumbAria: "Brotkrumennavigation",
+        breadcrumbHome: "Startseite",
+        breadcrumbCurrent: "Balkonsolar",
+        languageLabel: "Sprache",
+        logoAlt: "HelRex Balkonsolarmodule",
+        navHow: "So funktioniert es",
+        navEstimate: "Ihre Schätzung",
+        navFaq: "Häufige Fragen",
+        navCta: "Ertrag schätzen <span aria-hidden=\"true\">↗</span>",
+        menuOpen: "Navigationsmenü öffnen",
+        menuClose: "Navigationsmenü schließen",
+        heroEyebrow: "Balkonsolar von HelRex",
+        heroTitle: "Mehr aus<br>Ihrem Balkon <em>machen.</em>",
+        heroCopy: "Kann Ihr Balkon nutzbaren Strom erzeugen? Erstellen Sie zuerst eine einfache Schätzung und prüfen Sie anschließend die Regeln Ihres Gebäudes und Ihres Wohnorts.",
+        heroCta: "Schätzung berechnen <span aria-hidden=\"true\">→</span>",
+        heroSecondary: "So funktioniert es",
+        heroNote: "Ohne Anmeldung. Eine erste Einschätzung.",
+        tickerAria: "Was Sie vor der Auswahl einer Anlage prüfen sollten",
+        tickerLabel: "Vor der Auswahl einer Anlage",
+        tickerSun: "Sonnenlicht prüfen",
+        tickerSpace: "Platz ausmessen",
+        tickerRules: "Örtliche Vorschriften prüfen",
+        checksEyebrow: "Vor der Installation",
+        checksTitle: "Prüfen Sie zuerst drei Dinge",
+        checksCopy: "Eine kurze Prüfung kann später Zeit sparen. Jedes Gebäude und jeder Balkon ist anders.",
+        checkSunTitle: "Sonnenlicht",
+        checkSunCopy: "Ermitteln Sie die Stunden mit direkter Sonne. Schatten durch Gebäude, Bäume oder Vorsprünge kann den Ertrag verringern.",
+        checkSpaceTitle: "Platz und Montage",
+        checkSpaceCopy: "Messen Sie die nutzbare Fläche. Fragen Sie nach, bevor Sie Module an Geländern, Wänden oder Gemeinschaftseigentum befestigen.",
+        checkRulesTitle: "Gebäude- und Ortsregeln",
+        checkRulesCopy: "Klären Sie die Anforderungen mit Hausverwaltung, Energieversorger und zuständiger Behörde, bevor Sie Geräte auswählen.",
+        calcEyebrow: "Schnellrechner",
+        calcAria: "Solarertragsrechner",
+        calcTitle: "Solarertrag schätzen",
+        calcCopy: "Legen Sie Modulanzahl, direkte Sonnenstunden und Strompreis fest. Das ist eine grobe Schätzung, kein Angebot.",
+        panelsLabel: "Module",
+        panelOne: "Modul",
+        panelMany: "Module",
+        panelsMin: "1 Modul",
+        panelsMax: "4 Module",
+        sunLabel: "Sonnenstunden pro Tag",
+        hoursUnit: "Stunden",
+        sunMin: "2 Stunden",
+        sunMax: "8 Stunden",
+        rateLabel: "Strompreis",
+        perKwh: "/kWh",
+        estimateLabel: "Geschätzter Jahresertrag",
+        estimateUnit: "kWh pro Jahr",
+        savingsLead: "Etwa",
+        savingsSuffix: "möglicher jährlicher Energiewert",
+        estimateDisclaimer: "Nur zur Orientierung: basiert auf 450-W-Modulen und einem Systemfaktor von 80 %. Der tatsächliche Ertrag und die Einsparung hängen von Standort, Schatten, Ausrichtung, Geräten, Stromtarif und örtlichen Vorschriften ab. Kein Angebot und keine Garantie.",
+        basisEyebrow: "So entsteht die Schätzung",
+        basisTitle: "Klare Zahlen.<br>Klare Grenzen.",
+        basisCopy: "Dieser Rechner nutzt einfache Annahmen. Das tatsächliche Ergebnis hängt vom Standort und der Anlage ab.",
+        basisPanelLabel: "Modulleistung",
+        basisPanelCopy: "Angenommene Leistung je Modul.",
+        basisFactorLabel: "Systemfaktor",
+        basisFactorCopy: "Berücksichtigt Umwandlung und weitere Verluste.",
+        basisConditionsLabel: "Bedingungen",
+        basisConditionsValue: "Variabel",
+        basisConditionsCopy: "Schatten, Ausrichtung, Wetter und örtliche Regeln spielen eine Rolle.",
+        faqEyebrow: "Häufige Fragen",
+        faqTitle: "Gut zu wissen",
+        faqCopy: "Balkonsolar hängt von Ihrem Gebäude, Ihrem Standort und der gewählten Anlage ab.",
+        faqQ1: "Kann ich Solarmodule auf einem Wohnungsbalkon nutzen?",
+        faqA1: "Das hängt vom Gebäude, Mietvertrag, örtlichen Vorschriften und der Anlage ab. Fragen Sie vor dem Kauf oder der Montage Ihre Vermietung oder Hausverwaltung und einen qualifizierten Fachbetrieb.",
+        faqQ2: "Wie viel Energie kann eine Balkonanlage erzeugen?",
+        faqA2: "Der Ertrag hängt von Modulleistung, direkter Sonne, Schatten, Ausrichtung, Wetter und Systemverlusten ab. Nutzen Sie den Rechner als erste Orientierung, nicht als Ertragsgarantie.",
+        faqQ3: "Brauche ich eine Genehmigung für die Montage?",
+        faqA3: "Prüfen Sie Hausordnung, Mietvertrag, elektrische Anforderungen und örtliche Vorschriften. Die Anforderungen unterscheiden sich je nach Standort; klären Sie sie vor der Installation.",
+        faqQ4: "Ist jeder Balkon geeignet?",
+        faqA4: "Nicht unbedingt. Sonneneinstrahlung, nutzbare Fläche, Geländer oder Montagefläche und ein sicherer elektrischer Anschluss sind wichtig. Ein örtlicher Fachbetrieb kann Ihre Situation beurteilen.",
+        closingTitle: "Hat Ihr Balkon viel Sonne?",
+        closingCopy: "Schätzen Sie den möglichen Ertrag und prüfen Sie, was vor der Installation wichtig ist.",
+        closingCta: "Schätzung berechnen <span aria-hidden=\"true\">→</span>",
+        stickyAria: "Aktuelle Solarertragsschätzung",
+        stickyLabel: "Geschätzter Jahresertrag",
+        stickyCta: "Schätzung anpassen <span aria-hidden=\"true\">→</span>",
+        footerName: "Balkonsolarmodule",
+        footerApproach: "Unser Ansatz"
+      },
+      bg: {
+        pageTitle: "HelRex Балконни соларни панели | Повече от вашия балкон",
+        metaDescription: "Разгледайте балконните соларни панели на HelRex. Изчислете ориентировъчното производство и вижте какво да проверите преди монтаж.",
+        topNote: "Балконни соларни панели от HelRex.",
+        topNoteAccent: "Започнете с ясна ориентировъчна сметка.",
+        mainNav: "Основна навигация",
+        breadcrumbAria: "Навигационна пътека",
+        breadcrumbHome: "Начало",
+        breadcrumbCurrent: "Балконни соларни панели",
+        languageLabel: "Език",
+        logoAlt: "Балконни соларни панели HelRex",
+        navHow: "Как работи",
+        navEstimate: "Вашата оценка",
+        navFaq: "Често задавани въпроси",
+        navCta: "Изчислете производството <span aria-hidden=\"true\">↗</span>",
+        menuOpen: "Отворете навигационното меню",
+        menuClose: "Затворете навигационното меню",
+        heroEyebrow: "Балконни соларни панели HelRex",
+        heroTitle: "Използвайте балкона си<br>за <em>слънчева енергия.</em>",
+        heroCopy: "Може ли балконът ви да произвежда полезна електроенергия? Започнете с ориентировъчно изчисление, след което проверете правилата на сградата и местните изисквания.",
+        heroCta: "Изчислете моята оценка <span aria-hidden=\"true\">→</span>",
+        heroSecondary: "Как работи",
+        heroNote: "Без регистрация. Само начална оценка.",
+        tickerAria: "Какво да проверите, преди да изберете система",
+        tickerLabel: "Преди да изберете система",
+        tickerSun: "Проверете слънцегреенето",
+        tickerSpace: "Измерете мястото",
+        tickerRules: "Проверете местните правила",
+        checksEyebrow: "Преди монтажа",
+        checksTitle: "Първо проверете три неща",
+        checksCopy: "Кратката проверка сега може да спести време по-късно. Всяка сграда и всеки балкон са различни.",
+        checkSunTitle: "Слънчева светлина",
+        checkSunCopy: "Отчетете часовете с пряко слънце. Сянката от сгради, дървета или козирки може да намали производството.",
+        checkSpaceTitle: "Място и монтаж",
+        checkSpaceCopy: "Измерете използваемата площ. Поискайте разрешение, преди да закрепите панели към парапет, стена или обща конструкция.",
+        checkRulesTitle: "Правила на сградата и местни изисквания",
+        checkRulesCopy: "Преди да изберете оборудване, проверете изискванията с управителя на сградата, електроразпределителното дружество и местните органи.",
+        calcEyebrow: "Бърз калкулатор",
+        calcAria: "Калкулатор за соларно производство",
+        calcTitle: "Оценете производството на соларната система",
+        calcCopy: "Задайте броя панели, часовете пряко слънце и цената на електроенергията. Това е приблизителна оценка, а не оферта.",
+        panelsLabel: "Панели",
+        panelOne: "панел",
+        panelMany: "панела",
+        panelsMin: "1 панел",
+        panelsMax: "4 панела",
+        sunLabel: "Часове слънце на ден",
+        hoursUnit: "часа",
+        sunMin: "2 часа",
+        sunMax: "8 часа",
+        rateLabel: "Цена на електроенергията",
+        perKwh: "/kWh",
+        estimateLabel: "Ориентировъчно годишно производство",
+        estimateUnit: "kWh годишно",
+        savingsLead: "Около",
+        savingsSuffix: "потенциална годишна стойност на енергията",
+        estimateDisclaimer: "Само за ориентир: изчислението използва панели 450 W и системен коефициент 80%. Реалното производство и спестяванията зависят от местоположението, сянката, изложението, оборудването, тарифите и местните правила. Не е оферта или гаранция.",
+        basisEyebrow: "Как се изчислява оценката",
+        basisTitle: "Ясни числа.<br>Ясни ограничения.",
+        basisCopy: "Калкулаторът използва опростени допускания. Реалният резултат зависи от мястото и системата.",
+        basisPanelLabel: "Мощност на панела",
+        basisPanelCopy: "Приета мощност за всеки панел.",
+        basisFactorLabel: "Системен коефициент",
+        basisFactorCopy: "Отчита преобразуването и други загуби.",
+        basisConditionsLabel: "Условия",
+        basisConditionsValue: "Различни",
+        basisConditionsCopy: "Сянката, изложението, времето и местните правила имат значение.",
+        faqEyebrow: "Често задавани въпроси",
+        faqTitle: "Добре е да знаете",
+        faqCopy: "Възможностите за соларна система на балкона зависят от сградата, местоположението и избраното оборудване.",
+        faqQ1: "Мога ли да използвам соларни панели на балкона на апартамент?",
+        faqA1: "Това зависи от сградата, договора за наем, местните разпоредби и оборудването. Преди покупка или монтаж се консултирайте с наемодателя или управителя на сградата и с квалифициран местен специалист.",
+        faqQ2: "Колко енергия може да произведе балконна система?",
+        faqA2: "Производството зависи от мощността на панелите, пряката слънчева светлина, сянката, изложението, времето и загубите в системата. Използвайте калкулатора като начална оценка, а не като гаранция.",
+        faqQ3: "Трябва ли ми разрешение за монтаж на панели?",
+        faqA3: "Проверете правилата на сградата, договора за наем, електрическите изисквания и местните разпоредби. Те се различават според мястото, затова ги уточнете преди монтаж.",
+        faqQ4: "Подходящ ли е всеки балкон?",
+        faqA4: "Не непременно. Важни са слънчевата светлина, свободното място, парапетът или мястото за монтаж и безопасното електрическо свързване. Местен квалифициран специалист може да оцени конкретния случай.",
+        closingTitle: "Балконът ви огрява ли се от слънцето?",
+        closingCopy: "Направете бърза оценка и вижте какво да проверите преди монтажа.",
+        closingCta: "Изчислете моята оценка <span aria-hidden=\"true\">→</span>",
+        stickyAria: "Текуща оценка за соларно производство",
+        stickyLabel: "Ориентировъчно годишно производство",
+        stickyCta: "Променете оценката <span aria-hidden=\"true\">→</span>",
+        footerName: "Балконни соларни панели",
+        footerApproach: "Нашият подход"
+      },
+      hu: {
+        pageTitle: "HelRex Erkélynapelem | Hozzon ki többet az erkélyéből",
+        metaDescription: "Ismerje meg a HelRex erkélynapelemeit. Becsülje meg a lehetséges energiatermelést, és nézze meg, mit érdemes ellenőrizni telepítés előtt.",
+        topNote: "Erkélynapelemek a HelRextől.",
+        topNoteAccent: "Kezdje egy átlátható becsléssel.",
+        mainNav: "Fő navigáció",
+        breadcrumbAria: "Morzsamenü",
+        breadcrumbHome: "Kezdőlap",
+        breadcrumbCurrent: "Erkélynapelem",
+        languageLabel: "Nyelv",
+        logoAlt: "HelRex erkélynapelemek",
+        navHow: "Hogyan működik",
+        navEstimate: "Becslés",
+        navFaq: "Gyakori kérdések",
+        navCta: "Becslés készítése <span aria-hidden=\"true\">↗</span>",
+        menuOpen: "Navigációs menü megnyitása",
+        menuClose: "Navigációs menü bezárása",
+        heroEyebrow: "HelRex erkélynapelemek",
+        heroTitle: "Hozzon ki többet<br>az <em>erkélyéből.</em>",
+        heroCopy: "Termelhet az erkélye hasznos áramot? Kezdjen egy egyszerű becsléssel, majd ellenőrizze az épületre és a telepítésre vonatkozó helyi szabályokat.",
+        heroCta: "Saját becslés készítése <span aria-hidden=\"true\">→</span>",
+        heroSecondary: "Így működik",
+        heroNote: "Regisztráció nélkül. Első tájékoztató becslés.",
+        tickerAria: "Ellenőrizendő szempontok rendszer választása előtt",
+        tickerLabel: "Rendszerválasztás előtt",
+        tickerSun: "Napfény ellenőrzése",
+        tickerSpace: "Hely lemérése",
+        tickerRules: "Helyi szabályok ellenőrzése",
+        checksEyebrow: "Telepítés előtt",
+        checksTitle: "Először három dolgot ellenőrizzen",
+        checksCopy: "Egy gyors ellenőrzéssel később időt takaríthat meg. Minden épület és erkély más.",
+        checkSunTitle: "Napfény",
+        checkSunCopy: "Becsülje meg a közvetlen napsütéses órákat. A közeli épületek, fák vagy kiugró részek árnyéka csökkentheti a termelést.",
+        checkSpaceTitle: "Hely és rögzítés",
+        checkSpaceCopy: "Mérje le a használható területet. Kérjen engedélyt, mielőtt korlátra, falra vagy közös szerkezetre rögzítene panelt.",
+        checkRulesTitle: "Épületi és helyi előírások",
+        checkRulesCopy: "Eszközválasztás előtt egyeztessen a közös képviselővel, az áramszolgáltatóval és az illetékes helyi hatósággal.",
+        calcEyebrow: "Gyors kalkulátor",
+        calcAria: "Napelemes termelés kalkulátor",
+        calcTitle: "Becsülje meg a napelemes termelést",
+        calcCopy: "Adja meg a panelek számát, a közvetlen napsütéses órákat és az áramdíjat. Ez hozzávetőleges becslés, nem ajánlat.",
+        panelsLabel: "Panelek",
+        panelOne: "panel",
+        panelMany: "panel",
+        panelsMin: "1 panel",
+        panelsMax: "4 panel",
+        sunLabel: "Napsütéses órák naponta",
+        hoursUnit: "óra",
+        sunMin: "2 óra",
+        sunMax: "8 óra",
+        rateLabel: "Áramdíj",
+        perKwh: "/kWh",
+        estimateLabel: "Becsült éves termelés",
+        estimateUnit: "kWh évente",
+        savingsLead: "Körülbelül",
+        savingsSuffix: "lehetséges éves energiaköltség-érték",
+        estimateDisclaimer: "Csak tájékoztató jellegű: 450 W-os panelekkel és 80%-os rendszertényezővel számol. A tényleges termelés és megtakarítás a helyszíntől, árnyékolástól, tájolástól, eszközöktől, tarifáktól és helyi szabályoktól függ. Nem ajánlat és nem garancia.",
+        basisEyebrow: "A becslés alapjai",
+        basisTitle: "Átlátható számok.<br>Világos korlátok.",
+        basisCopy: "A kalkulátor egyszerű feltételezésekkel dolgozik. A tényleges eredmény a helyszíntől és a rendszertől függ.",
+        basisPanelLabel: "Panelteljesítmény",
+        basisPanelCopy: "Feltételezett teljesítmény panelenként.",
+        basisFactorLabel: "Rendszertényező",
+        basisFactorCopy: "Az átalakítási és egyéb veszteségekkel számol.",
+        basisConditionsLabel: "Körülmények",
+        basisConditionsValue: "Változó",
+        basisConditionsCopy: "Az árnyék, a tájolás, az időjárás és a helyi szabályok is számítanak.",
+        faqEyebrow: "Gyakori kérdések",
+        faqTitle: "Jó tudni",
+        faqCopy: "Az erkélynapelem lehetőségei az épülettől, a helyszíntől és a választott rendszertől függenek.",
+        faqQ1: "Használhatok napelemet egy lakás erkélyén?",
+        faqA1: "Ez az épülettől, a bérleti szerződéstől, a helyi előírásoktól és a berendezéstől függ. Vásárlás vagy felszerelés előtt egyeztessen a tulajdonossal vagy a közös képviselővel és egy helyi szakemberrel.",
+        faqQ2: "Mennyi energiát termelhet egy erkélyre szerelt rendszer?",
+        faqA2: "A termelés a panelek teljesítményétől, a közvetlen napsütéstől, az árnyéktól, a tájolástól, az időjárástól és a rendszer veszteségeitől függ. A kalkulátort kiindulási becslésként használja, ne garanciaként.",
+        faqQ3: "Szükségem van engedélyre a panelek felszereléséhez?",
+        faqA3: "Ellenőrizze a társasházi szabályokat, a bérleti feltételeket, az elektromos követelményeket és a helyi előírásokat. Ezek helyenként eltérnek, ezért telepítés előtt tisztázza őket.",
+        faqQ4: "Minden erkély alkalmas erre?",
+        faqA4: "Nem feltétlenül. A napsütés, a használható hely, a korlát vagy rögzítési pont, valamint a biztonságos elektromos csatlakozás mind számít. Egy helyi szakember fel tudja mérni az adott erkélyt.",
+        closingTitle: "Napfényes az erkélye?",
+        closingCopy: "Készítsen gyors becslést, és nézze meg, mit kell ellenőriznie telepítés előtt.",
+        closingCta: "Saját becslés készítése <span aria-hidden=\"true\">→</span>",
+        stickyAria: "Aktuális napelemes becslés",
+        stickyLabel: "Becsült éves termelés",
+        stickyCta: "Becslés módosítása <span aria-hidden=\"true\">→</span>",
+        footerName: "Erkélynapelemek",
+        footerApproach: "Megközelítésünk"
+      }
+    };
+
+    const panelsInput = document.getElementById("panels");
+    const sunInput = document.getElementById("sun-hours");
+    const rateInput = document.getElementById("rate");
+    const languageSelect = document.getElementById("language");
+    const locales = { nl: "nl-NL", en: "en-US", de: "de-DE", bg: "bg-BG", hu: "hu-HU" };
+    const currencies = { nl: "EUR", en: "USD", de: "EUR", bg: "EUR", hu: "HUF" };
+    let activeLanguage = "en";
+
+    function updateEstimate() {
+      const panelCount = Number(panelsInput.value);
+      const sunHours = Number(sunInput.value);
+      const currency = currencies[activeLanguage];
+      const price = Number(rateInput.value) / (currency === "HUF" ? 1 : 100);
+      const annualKwh = Math.round(panelCount * 0.45 * sunHours * 365 * 0.8);
+      const currencyFormatter = new Intl.NumberFormat(locales[activeLanguage], {
+        style: "currency",
+        currency,
+        maximumFractionDigits: currency === "HUF" ? 0 : 2
+      });
+
+      document.getElementById("panels-out").textContent = `${panelCount} ${panelCount === 1 ? translations[activeLanguage].panelOne : translations[activeLanguage].panelMany}`;
+      document.getElementById("sun-out").textContent = `${sunHours} ${translations[activeLanguage].hoursUnit}`;
+      document.getElementById("rate-out").textContent = `${currencyFormatter.format(price)} ${translations[activeLanguage].perKwh}`;
+      document.getElementById("rate-min").textContent = `${currencyFormatter.format(currency === "HUF" ? 10 : 0.1)} ${translations[activeLanguage].perKwh}`;
+      document.getElementById("rate-max").textContent = `${currencyFormatter.format(currency === "HUF" ? 60 : 0.6)} ${translations[activeLanguage].perKwh}`;
+      document.getElementById("kwh").textContent = new Intl.NumberFormat(locales[activeLanguage]).format(annualKwh);
+      document.getElementById("sticky-kwh").textContent = new Intl.NumberFormat(locales[activeLanguage]).format(annualKwh);
+      document.getElementById("savings").textContent = currencyFormatter.format(Math.round(annualKwh * price));
+    }
+
+    function setLanguage(language) {
+      activeLanguage = language;
+      const copy = translations[language];
+      document.documentElement.lang = language;
+      document.title = copy.pageTitle;
+      document.querySelector('meta[name="description"]').content = copy.metaDescription;
+      document.querySelectorAll("[data-i18n]").forEach((element) => {
+        element.innerHTML = copy[element.dataset.i18n];
+      });
+      document.querySelectorAll("[data-i18n-aria]").forEach((element) => {
+        element.setAttribute("aria-label", copy[element.dataset.i18nAria]);
+      });
+      document.querySelectorAll("[data-i18n-alt]").forEach((element) => {
+        element.alt = copy[element.dataset.i18nAlt];
+      });
+      updateEstimate();
+      menuToggle.setAttribute("aria-label", navLinks.classList.contains("open") ? copy.menuClose : copy.menuOpen);
+      document.getElementById("year").textContent = new Intl.NumberFormat(locales[language], { useGrouping: false }).format(new Date().getFullYear());
+    }
+
+    [panelsInput, sunInput, rateInput].forEach((input) => input.addEventListener("input", updateEstimate));
+
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.getElementById("nav-links");
+    languageSelect.addEventListener("change", () => setLanguage(languageSelect.value));
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? translations[activeLanguage].menuClose : translations[activeLanguage].menuOpen);
+    });
+    navLinks.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", translations[activeLanguage].menuOpen);
+    }));
+    setLanguage(languageSelect.value);
+  </script>
+</body>
+</html>
